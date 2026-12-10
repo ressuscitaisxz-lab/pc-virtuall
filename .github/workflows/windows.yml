@@ -1,0 +1,18 @@
+name: Windows Virtual PC
+
+on:
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 360
+
+    steps:
+      - name: Check PC
+        shell: pwsh
+        run: |
+          Write-Host "Windows iniciado!"
+          Get-CimInstance Win32_ComputerSystem |
+            Select-Object TotalPhysicalMemory
+          Get-PSDrive C
